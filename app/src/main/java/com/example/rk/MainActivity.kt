@@ -33,18 +33,20 @@ class MainActivity : ComponentActivity() {
 
         val prefs = getSharedPreferences("UserData", MODE_PRIVATE)
 
-        // Загружаем сохранённые данные
         etName.setText(prefs.getString("name", ""))
         etEmail.setText(prefs.getString("email", ""))
         etPassword.setText(prefs.getString("password", ""))
 
-        // Загружаем сохранённое фото (если есть)
         val savedImageUri = prefs.getString("imageUri", null)
         if (savedImageUri != null) {
             imgProfile.setImageURI(savedImageUri.toUri())
         }
 
-        // Выбор изображения из галереи
+        val btnMusic = findViewById<Button>(R.id.btnMusic)
+        btnMusic.setOnClickListener {
+            startActivity(Intent(this, MusicListActivity::class.java))
+        }
+
         val pickImage = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
@@ -64,7 +66,6 @@ class MainActivity : ComponentActivity() {
             pickImage.launch(intent)
         }
 
-        // Сохранение данных профиля
         btnSave.setOnClickListener {
             val name = etName.text.toString().trim()
             val email = etEmail.text.toString().trim()
@@ -84,7 +85,6 @@ class MainActivity : ComponentActivity() {
             Toast.makeText(this, "Изменения сохранены!", Toast.LENGTH_SHORT).show()
         }
 
-        // Кнопка "Выйти"
         btnLogout.setOnClickListener {
             prefs.edit().clear().apply()
             startActivity(Intent(this, LoginActivity::class.java))

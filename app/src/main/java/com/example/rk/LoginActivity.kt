@@ -19,7 +19,6 @@ class LoginActivity : ComponentActivity() {
         val savedEmail = prefs.getString("email", "")
         val savedPassword = prefs.getString("password", "")
 
-        // Кнопка Вход
         btnLogin.setOnClickListener {
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
@@ -33,7 +32,6 @@ class LoginActivity : ComponentActivity() {
             }
         }
 
-        // Кнопка (текст) Регистрация
         tvRegister.setOnClickListener {
             val intent = Intent(this, RegisterActivity::class.java)
             startActivity(intent)

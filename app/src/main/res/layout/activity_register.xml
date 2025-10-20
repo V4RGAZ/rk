@@ -1,44 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center_horizontal"
-    android:padding="24dp">
+    android:background="#EDF5E1">
 
-    <TextView
-        android:text="Регистрация"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="24dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-
-    <!-- Email -->
-    <EditText
-        android:id="@+id/etEmail"
-        android:hint="Email"
-        android:inputType="textEmailAddress"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"/>
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:gravity="center_horizontal">
 
-    <!-- Пароль -->
-    <EditText
-        android:id="@+id/etPassword"
-        android:hint="Пароль"
-        android:inputType="textPassword"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"/>
+        <TextView
+            android:text="Регистрация"
+            android:textColor="#907163"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
 
-    <!-- Кнопка регистрации -->
-    <Button
-        android:id="@+id/btnRegister"
-        android:text="Зарегистрироваться"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="#6200EE"
-        android:textColor="#FFFFFF"/>
+        <!-- ✅ эти два поля важны -->
+        <EditText
+            android:id="@+id/etEmail"
+            android:hint="Email"
+            android:backgroundTint="#8EE4AF"
+            android:layout_marginBottom="12dp"
+            android:inputType="textEmailAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
 
-</LinearLayout>
+        <EditText
+            android:id="@+id/etPassword"
+            android:hint="Пароль"
+            android:backgroundTint="#8EE4AF"
+            android:layout_marginBottom="12dp"
+            android:inputType="textPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/etConfirmPassword"
+            android:hint="Повторите пароль"
+            android:backgroundTint="#8EE4AF"
+            android:layout_marginBottom="20dp"
+            android:inputType="textPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btnRegister"
+            android:text="Зарегистрироваться"
+            android:textColor="#000000"
+            android:backgroundTint="#5CDB95"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvLogin"
+            android:text="Уже есть аккаунт? Войти"
+            android:textColor="#379683"
+            android:layout_marginTop="20dp"
+            android:textSize="16sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>
